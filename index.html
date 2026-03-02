@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Matematika - Membilang & Menjumlah 20</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0f9ff;
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Full Screen Container */
+        .slide-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card that fits the screen */
+        .card {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            padding: 2rem;
+            max-width: 900px;
+            width: 95%;
+            max-height: 90%; 
+            border: 6px solid #bae6fd;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden; 
+        }
+
+        .btn-nav {
+            background: #0284c7;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            pointer-events: auto;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background: #0369a1;
+            transform: scale(1.05);
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .egg-icon {
+            color: #fcd34d;
+            filter: drop-shadow(1px 1px 0px #d97706);
+        }
+
+        /* Fullscreen Button */
+        .fs-btn {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 100;
+            background: white;
+            color: #0284c7;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+        }
+
+        @media (max-height: 600px) {
+            h1 { font-size: 1.5rem !important; }
+            .card { padding: 1rem; }
+            .text-5xl { font-size: 2rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fullscreen Toggle -->
+    <div class="fs-btn" onclick="toggleFullScreen()" title="Layar Penuh">
+        <i class="fas fa-expand" id="fsIcon"></i>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-sky-100 z-50">
+        <div id="progress" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+
+    <main class="slide-container">
+        <!-- Slide 1: Identitas -->
+        <div class="slide active" id="slide1">
+            <div class="card text-center">
+                <div class="text-sky-500 text-4xl mb-2"><i class="fas fa-calculator"></i></div>
+                <h2 class="text-lg font-semibold text-sky-600">Matematika Kelas 1 Semester 2</h2>
+                <h3 class="text-sm text-gray-400 mb-4 italic">Fase A - Kurikulum Merdeka</h3>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight">Membilang Sampai 20</h1>
+                
+                <div class="bg-sky-50 py-3 px-6 rounded-2xl mb-8 inline-block mx-auto border border-sky-100">
+                    <p class="text-xl text-sky-800 font-bold">Membilang & Menjumlah</p>
+                </div>
+
+                <div class="pt-6 border-t border-sky-100">
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Penyusun:</p>
+                    <p class="text-2xl font-bold text-gray-800">Amalia Rizkiah, S.Pd.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Tujuan Pembelajaran (KEMBALI KE SEMULA) -->
+        <div class="slide" id="slide2">
+            <div class="card">
+                <h2 class="text-2xl font-bold text-sky-600 mb-6 flex items-center">
+                    <i class="fas fa-bullseye mr-4 text-red-500"></i> Tujuan Pembelajaran
+                </h2>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-2xl border-l-4 border-blue-400">
+                        <div class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">1</div>
+                        <p class="text-lg text-gray-700">Melalui kegiatan <b>menyimak</b>, peserta didik mampu memahami cara membilang sampai 20 dan menghitung penjumlahan.</p>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-green-50 rounded-2xl border-l-4 border-green-400">
+                        <div class="bg-green-500 text-white w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">2</div>
+                        <p class="text-lg text-gray-700">Melalui kegiatan <b>berkelompok</b>, peserta didik mampu mengaplikasikan cara membilang dan menghitung penjumlahan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Ayo Berdiskusi -->
+        <div class="slide" id="slide3">
+            <div class="card border-amber-200">
+                <h2 class="text-2xl font-bold text-amber-600 mb-4 flex items-center">
+                    <i class="fas fa-comments mr-3"></i> Ayo Berdiskusi!
+                </h2>
+                <div class="bg-amber-50 p-6 rounded-3xl border-2 border-amber-100 mb-6">
+                    <p class="text-xl leading-relaxed text-gray-800 italic text-center">
+                        "Ibu membeli <span class="font-bold text-amber-700">12</span> telur, lalu beli lagi <span class="font-bold text-amber-700">3</span> telur. Berapa jumlah semuanya?"
+                    </p>
+                </div>
+                <div class="flex justify-center items-center gap-6">
+                    <div class="flex flex-wrap justify-center gap-1 max-w-[180px]">
+                        <script>for(let i=0; i<12; i++) document.write('<i class="fas fa-egg text-xl egg-icon"></i>')</script>
+                    </div>
+                    <div class="text-3xl font-bold text-amber-500">+</div>
+                    <div class="flex gap-1">
+                        <i class="fas fa-egg text-xl egg-icon"></i>
+                        <i class="fas fa-egg text-xl egg-icon"></i>
+                        <i class="fas fa-egg text-xl egg-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mengenal Bilangan -->
+        <div class="slide" id="slide4">
+            <div class="card">
+                <h2 class="text-2xl font-bold text-sky-600 mb-4">Membilang 11 - 20</h2>
+                <div class="num-grid">
+                    <script>
+                        const names = ['sebelas', 'dua belas', 'tiga belas','empat belas','lima belas','enam belas','tujuh belas','delapan belas','sembilan belas','dua puluh'];
+                        for(let i=11; i<=20; i++) {
+                            document.write(`
+                                <div class="p-2 bg-white border-2 border-sky-100 rounded-xl text-center shadow-sm">
+                                    <span class="block text-2xl font-bold text-sky-700">${i}</span>
+                                    <span class="text-[9px] text-gray-400 uppercase font-bold">${names[i-11]}</span>
+                                </div>
+                            `);
+                        }
+                    </script>
+                </div>
+                <p class="mt-6 text-center text-sky-800 font-medium bg-sky-50 p-2 rounded-lg">Ayo sebutkan satu persatu!</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Benda Konkret -->
+        <div class="slide" id="slide5">
+            <div class="card">
+                <h2 class="text-2xl font-bold text-sky-600 mb-6 text-center">Menjumlah dengan Benda</h2>
+                <div class="flex justify-around items-center gap-4 mb-6">
+                    <div class="text-center p-4 bg-gray-50 rounded-2xl w-32">
+                        <div class="grid grid-cols-5 gap-1 text-red-500 mb-2">
+                            <script>for(let i=0; i<10; i++) document.write('<i class="fas fa-apple-alt text-xs"></i>')</script>
+                        </div>
+                        <p class="text-xl font-bold">10</p>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-300">+</div>
+                    <div class="text-center p-4 bg-gray-50 rounded-2xl w-32">
+                        <div class="grid grid-cols-3 gap-1 text-red-500 mb-2">
+                            <script>for(let i=0; i<6; i++) document.write('<i class="fas fa-apple-alt text-xs"></i>')</script>
+                        </div>
+                        <p class="text-xl font-bold">6</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-sky-600 rounded-2xl text-center text-white text-2xl font-bold shadow-lg">
+                    10 + 6 = 16
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Bersusun Pendek -->
+        <div class="slide" id="slide6">
+            <div class="card">
+                <h2 class="text-2xl font-bold text-sky-600 mb-6">Cara Bersusun Pendek</h2>
+                <div class="flex items-center justify-around gap-4">
+                    <div class="text-4xl font-mono p-6 bg-gray-50 rounded-2xl border-2 border-gray-100">
+                        <div class="text-right tracking-widest">14</div>
+                        <div class="text-right tracking-widest border-b-4 border-gray-800 pb-1"> 5</div>
+                        <div class="flex justify-between items-center gap-6">
+                            <span class="text-2xl text-gray-400">+</span>
+                            <span class="text-sky-600 font-bold">19</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2 max-w-xs">
+                        <div class="p-3 bg-blue-50 rounded-xl text-sm border-l-4 border-blue-400">
+                            <b>Langkah 1:</b><br>Hitung yang belakang (satuan)<br>4 + 5 = <b>9</b>
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-xl text-sm border-l-4 border-green-400">
+                            <b>Langkah 2:</b><br>Turunkan angka depan (puluhan)<br>Angka <b>1</b> tetap
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Selesai -->
+        <div class="slide" id="slide7">
+            <div class="card text-center bg-gradient-to-br from-sky-500 to-sky-700 border-none">
+                <div class="text-white">
+                    <i class="fas fa-star text-5xl text-yellow-300 mb-4 animate-bounce"></i>
+                    <h1 class="text-4xl font-bold mb-2">Hebat Sekali!</h1>
+                    <p class="text-lg text-sky-100 mb-8">Kalian sudah pintar menghitung sampai 20.</p>
+                    <div class="mb-8">
+                        <p class="text-sm opacity-80 uppercase tracking-widest">Salam hangat,</p>
+                        <p class="text-xl font-bold text-white">Amalia Rizkiah, S.Pd.</p>
+                    </div>
+                    <button onclick="goToSlide(1)" class="bg-white text-sky-600 px-8 py-2 rounded-full font-bold shadow-lg hover:bg-sky-50">
+                        Ulangi Presentasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Navigation Footer -->
+    <footer class="p-4 flex justify-between items-center bg-white/80 backdrop-blur-sm border-t border-sky-100">
+        <button id="prevBtn" onclick="prevSlide()" class="btn-nav">
+            <i class="fas fa-chevron-left"></i> Sebelumnya
+        </button>
+        
+        <div class="font-bold text-sky-800">
+            <span id="pageNum">1</span> / 7
+        </div>
+
+        <button id="nextBtn" onclick="nextSlide()" class="btn-nav">
+            <span id="nextText">Selanjutnya</span> <i class="fas fa-chevron-right"></i>
+        </button>
+    </footer>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 7;
+
+        function updateNavigation() {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + currentSlide).classList.add('active');
+
+            document.getElementById('pageNum').innerText = currentSlide;
+            document.getElementById('progress').style.width = ((currentSlide - 1) / (totalSlides - 1)) * 100 + '%';
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const nextText = document.getElementById('nextText');
+
+            prevBtn.disabled = (currentSlide === 1);
+            
+            if (currentSlide === totalSlides) {
+                nextText.innerText = "Selesai";
+                nextBtn.classList.replace('bg-sky-600', 'bg-green-600');
+            } else {
+                nextText.innerText = "Selanjutnya";
+                nextBtn.classList.add('bg-sky-600');
+            }
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides) { currentSlide++; updateNavigation(); } }
+        function prevSlide() { if (currentSlide > 1) { currentSlide--; updateNavigation(); } }
+        function goToSlide(n) { currentSlide = n; updateNavigation(); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+                document.getElementById('fsIcon').classList.replace('fa-expand', 'fa-compress');
+            } else {
+                document.exitFullscreen();
+                document.getElementById('fsIcon').classList.replace('fa-compress', 'fa-expand');
+            }
+        }
+
+        updateNavigation();
+    </script>
+</body>
+</html>
